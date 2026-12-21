@@ -1,0 +1,605 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Samadhigutta palli",
+        "HH": 96,
+        "Latitude": "13.549901",
+        "Longitude": "78.768621"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.768621,
+          13.549901
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Pagadalavari palli",
+        "HH": 102,
+        "Latitude": "13.551163",
+        "Longitude": "78.762247"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.762247,
+          13.551163
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Chintaparthivari palli",
+        "HH": 35,
+        "Latitude": "13.554939",
+        "Longitude": "78.765263"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.765263,
+          13.554939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Thoppannagari palli",
+        "HH": 32,
+        "Latitude": "13.555085",
+        "Longitude": "78.761633"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.761633,
+          13.555085
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Kamma palli",
+        "HH": 46,
+        "Latitude": "13.561168",
+        "Longitude": "78.765663"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.765663,
+          13.561168
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Mittapalli",
+        "HH": 16,
+        "Latitude": "13.560918",
+        "Longitude": "78.764623"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.764623,
+          13.560918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Mittapalli (Harijanawada)",
+        "HH": 60,
+        "Latitude": "13.560918",
+        "Longitude": "78.764623"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.764623,
+          13.560918
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Balappagari Palli",
+        "HH": 70,
+        "Latitude": "13.5437",
+        "Longitude": "78.7798"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.7798,
+          13.5437
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Ulavalavarikunta",
+        "HH": 40,
+        "Latitude": "13.5785",
+        "Longitude": "78.7808"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.7808,
+          13.5785
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Tudumvari palli",
+        "HH": 60,
+        "Latitude": "13.561",
+        "Longitude": "78.7673"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.7673,
+          13.561
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Ootupalli",
+        "HH": 30,
+        "Latitude": "13.5623",
+        "Longitude": "78.7757"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.7757,
+          13.5623
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Chittoor",
+        "block": "Somala",
+        "GP": "Kanduru",
+        "Village": "Kanduru",
+        "HH": 1200,
+        "Latitude": "13.554925",
+        "Longitude": "78.773831"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.773831,
+          13.554925
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Kothapalli",
+        "HH": 2,
+        "Latitude": "13.4509",
+        "Longitude": "78.1573"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1573,
+          13.4509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "U.Ramanappagaripalli",
+        "HH": 6,
+        "Latitude": "13.7509",
+        "Longitude": "78.1973"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1973,
+          13.7509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Papavaripalli",
+        "HH": 37,
+        "Latitude": "13.9509",
+        "Longitude": "78.1773"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1773,
+          13.9509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Bandarlapalli",
+        "HH": 37,
+        "Latitude": "13.953358",
+        "Longitude": "78.149854"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.149854,
+          13.953358
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Gorojivandlapalli",
+        "HH": 51,
+        "Latitude": "13.949",
+        "Longitude": "78.1812"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1812,
+          13.949
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Terannagaripalli",
+        "HH": 10,
+        "Latitude": "13.149",
+        "Longitude": "78.1812"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1812,
+          13.149
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Kallipalli",
+        "HH": 47,
+        "Latitude": "13.94416",
+        "Longitude": "78.172856"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.172856,
+          13.94416
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Gollapalli",
+        "HH": 19,
+        "Latitude": "13.934978",
+        "Longitude": "78.174733"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.174733,
+          13.934978
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "D.Ramanappagaripalli",
+        "HH": 12,
+        "Latitude": "13.9638",
+        "Longitude": "78.1714"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1714,
+          13.9638
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Peddayallampalli",
+        "HH": 137,
+        "Latitude": "13.9723",
+        "Longitude": "78.1776"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1776,
+          13.9723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Upparlapalli",
+        "HH": 139,
+        "Latitude": "13.970052",
+        "Longitude": "78.159059"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.159059,
+          13.970052
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Devireddipalli",
+        "HH": 109,
+        "Latitude": "13.964138",
+        "Longitude": "78.171583"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.171583,
+          13.964138
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Yarraguntapalli",
+        "HH": 108,
+        "Latitude": "13.938566",
+        "Longitude": "78.182759"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.182759,
+          13.938566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Harijanawada",
+        "HH": 77,
+        "Latitude": "13.238566",
+        "Longitude": "78.182759"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.182759,
+          13.238566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Vanamvaripalli",
+        "HH": 38,
+        "Latitude": "13.972331",
+        "Longitude": "78.182074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.182074,
+          13.972331
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Sanjeevapalli",
+        "HH": 114,
+        "Latitude": "13.9557",
+        "Longitude": "78.1812"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1812,
+          13.9557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Nallaguttapalli",
+        "HH": 12,
+        "Latitude": "13.6557",
+        "Longitude": "78.1812"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1812,
+          13.6557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Andhra Pradesh",
+        "district": "Sri Satya Sai",
+        "block": "Nallacheruvu",
+        "GP": "Talamarlavandla Palle",
+        "Village": "Chinnapalli Vandlapalli",
+        "HH": 28,
+        "Latitude": "13.9502",
+        "Longitude": "78.1788"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.1788,
+          13.9502
+        ]
+      }
+    }
+  ]
+}
