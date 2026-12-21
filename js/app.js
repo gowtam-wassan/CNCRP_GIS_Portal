@@ -213,19 +213,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     initExportPanel({ map, layerManager, areaSelection, taskManager });
 
-    // Feature info popup when clicking map outside drawing mode
-    map.on("click", (e) => {
+    // Feature & raster pixel info popup when clicking map outside drawing mode
+    map.on("click", async (e) => {
       if (drawing.isDrawing()) return;
       const interactiveIds = layerManager.getInteractiveLayerIds();
-      if (interactiveIds.length === 0) return;
+      const features =
+        interactiveIds.length > 0
+          ? map.queryRenderedFeatures(e.point, { layers: interactiveIds })
+          : [];
+      const rasterHits = await layerManager.queryActiveRastersAt(e.lngLat.lng, e.lngLat.lat);
 
-      const features = map.queryRenderedFeatures(e.point, { layers: interactiveIds });
-      if (!features || features.length === 0) return;
+      if ((!features || features.length === 0) && rasterHits.length === 0) return;
 
-      // Group first hit per active layer, prioritizing non-village overlay layers first
+      // Group first hit per active layer, prioritizing non-boundary overlay layers first
       const seenLayers = new Set();
       const orderedHits = [];
-      for (const feat of features) {
+      for (const feat of features || []) {
         const lid = feat.layer.id;
         if (seenLayers.has(lid)) continue;
         seenLayers.add(lid);
@@ -237,7 +240,25 @@ document.addEventListener("DOMContentLoaded", () => {
         return aIsBoundary - bIsBoundary;
       });
 
-      const sections = orderedHits.slice(0, 4).map((feat) => {
+      const sections = [];
+
+      for (const rh of rasterHits) {
+        const valText =
+          rh.rawValue !== null && rh.rawValue !== undefined
+            ? `<div style="font-size:12px;color:#18244c;margin-top:3px;">Pixel Value: <strong>${rh.rawValue}</strong>${rh.unit ? ` <span style="color:#5c6575;">(${rh.unit})</span>` : ""}</div>`
+            : "";
+        sections.push(`<div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e5e7eb;">
+          <strong>${rh.asset.name}</strong>
+          <div style="font-size:11px;color:#5c6575;">Raster Pixel</div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px;font-weight:600;">
+            <span style="display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,0.2);background:${rh.color};flex-shrink:0;"></span>
+            <span>${rh.label}</span>
+          </div>
+          ${valText}
+        </div>`);
+      }
+
+      orderedHits.slice(0, 4).forEach((feat) => {
         const baseId = feat.layer.id.replace(/^local-layer-/, "").replace(/-(fill|line|circle)$/, "");
         const asset = layerManager.activeLayers.get(baseId)?.asset;
         const title =
@@ -256,11 +277,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (feat.layer.id.includes("gp_boundaries") && feat.properties?.Name) {
           acasaPanel.setGp(feat.properties.Name);
         }
-        return `<div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e5e7eb;">
+        sections.push(`<div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid #e5e7eb;">
           <strong>${title}</strong>${subtitle}
           ${formatFeaturePopup(feat.layer.id, feat.properties)}
           ${extraAcasa}
-        </div>`;
+        </div>`);
       });
 
       new maplibregl.Popup({ maxWidth: "320px" })

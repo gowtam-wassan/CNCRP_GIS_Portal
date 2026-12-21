@@ -166,10 +166,28 @@ export class LayerCatalog {
         badge.className = "layer-badge";
         badge.textContent = layer.type;
 
+        const infoBtn = document.createElement("button");
+        infoBtn.type = "button";
+        infoBtn.className = "layer-info-btn";
+        infoBtn.textContent = "i";
+        infoBtn.title = layer.description || layer.name;
+        infoBtn.setAttribute("aria-label", `Description for ${layer.name}`);
+        infoBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          this.onLayerSelect(layer);
+          showToast(`${layer.name}: ${layer.description || "No description available."}`, "info", 5500);
+        });
+
+        const metaWrap = document.createElement("span");
+        metaWrap.className = "layer-item__meta";
+        metaWrap.appendChild(infoBtn);
+        metaWrap.appendChild(badge);
+
         itemEl.appendChild(labelEl);
-        itemEl.appendChild(badge);
+        itemEl.appendChild(metaWrap);
         itemEl.addEventListener("click", (e) => {
-          if (e.target !== checkbox) {
+          if (e.target !== checkbox && e.target !== infoBtn) {
             this.onLayerSelect(layer);
           }
         });

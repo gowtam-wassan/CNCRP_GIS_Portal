@@ -77,6 +77,8 @@ export class LayerManager {
     this.map = map;
     this.activeLayers = new Map(); // layerId -> { asset, opacity, visible, sublayerIds, filter }
     this.dataCache = new Map(); // layerId -> GeoJSON FeatureCollection
+    this.rasterPixelCache = new Map(); // layerId -> { width, height, data, bounds }
+    this.rawGridCache = new Map(); // layerId -> { width, height, bounds, values, unit }
     this.selectedLayerId = null;
     this.filterActive = false;
     this.onLayerDataLoaded = onLayerDataLoaded || (() => {});
@@ -463,6 +465,151 @@ export class LayerManager {
 
   getActiveAssets() {
     return Array.from(this.activeLayers.values()).map((entry) => entry.asset);
+  }
+
+  async _getRasterPixelData(asset) {
+    if (this.rasterPixelCache.has(asset.id)) {
+      return this.rasterPixelCache.get(asset.id);
+    }
+    if (!asset?.url || !Array.isArray(asset.coordinates) || asset.coordinates.length !== 4) {
+      return null;
+    }
+
+    const lngs = asset.coordinates.map((c) => c[0]);
+    const lats = asset.coordinates.map((c) => c[1]);
+    const bounds = {
+      minLon: Math.min(...lngs),
+      maxLon: Math.max(...lngs),
+      minLat: Math.min(...lats),
+      maxLat: Math.max(...lats),
+    };
+
+    const img = await new Promise((resolve, reject) => {
+      const image = new Image();
+      image.crossOrigin = "anonymous";
+      image.onload = () => resolve(image);
+      image.onerror = reject;
+      image.src = asset.url;
+    });
+
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth || img.width;
+    canvas.height = img.naturalHeight || img.height;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+    const cached = {
+      width: canvas.width,
+      height: canvas.height,
+      data: imageData.data,
+      bounds,
+    };
+    this.rasterPixelCache.set(asset.id, cached);
+    return cached;
+  }
+
+  async _getRawGridData(asset) {
+    if (!asset?.rawGridUrl) return null;
+    if (this.rawGridCache.has(asset.id)) {
+      return this.rawGridCache.get(asset.id);
+    }
+    try {
+      const res = await fetch(asset.rawGridUrl);
+      if (!res.ok) return null;
+      const grid = await res.json();
+      this.rawGridCache.set(asset.id, grid);
+      return grid;
+    } catch {
+      return null;
+    }
+  }
+
+  async queryActiveRastersAt(lng, lat) {
+    const results = [];
+    for (const entry of this.activeLayers.values()) {
+      const asset = entry.asset;
+      if (asset.type !== "raster" || !asset.url || !Array.isArray(asset.coordinates)) continue;
+      try {
+        const [raster, rawGrid] = await Promise.all([
+          this._getRasterPixelData(asset),
+          this._getRawGridData(asset),
+        ]);
+        if (!raster) continue;
+        const { minLon, maxLon, minLat, maxLat } = raster.bounds;
+        if (lng < minLon || lng > maxLon || lat < minLat || lat > maxLat) continue;
+
+        const px = Math.min(
+          raster.width - 1,
+          Math.max(0, Math.floor(((lng - minLon) / (maxLon - minLon)) * raster.width))
+        );
+        const py = Math.min(
+          raster.height - 1,
+          Math.max(0, Math.floor(((maxLat - lat) / (maxLat - minLat)) * raster.height))
+        );
+        const idx = (py * raster.width + px) * 4;
+        const r = raster.data[idx];
+        const g = raster.data[idx + 1];
+        const b = raster.data[idx + 2];
+        const a = raster.data[idx + 3];
+
+        if (a === 0) continue;
+
+        let rawValue = null;
+        if (rawGrid && Array.isArray(rawGrid.bounds) && rawGrid.bounds.length === 4) {
+          const [gMinLon, gMinLat, gMaxLon, gMaxLat] = rawGrid.bounds;
+          if (lng >= gMinLon && lng <= gMaxLon && lat >= gMinLat && lat <= gMaxLat) {
+            const gx = Math.min(
+              rawGrid.width - 1,
+              Math.max(0, Math.floor(((lng - gMinLon) / (gMaxLon - gMinLon)) * rawGrid.width))
+            );
+            const gy = Math.min(
+              rawGrid.height - 1,
+              Math.max(0, Math.floor(((gMaxLat - lat) / (gMaxLat - gMinLat)) * rawGrid.height))
+            );
+            const val = rawGrid.values?.[gy * rawGrid.width + gx];
+            if (val !== null && val !== undefined) {
+              rawValue = val;
+            }
+          }
+        }
+
+        const rgbHex =
+          "#" +
+          [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+
+        let matchedLabel = `RGB(${r}, ${g}, ${b})`;
+        let matchedColor = rgbHex;
+        const legendItems = asset.legend?.items || [];
+        if (legendItems.length > 0) {
+          let bestDist = Infinity;
+          for (const item of legendItems) {
+            if (!item.color || !item.color.startsWith("#")) continue;
+            const ir = parseInt(item.color.slice(1, 3), 16);
+            const ig = parseInt(item.color.slice(3, 5), 16);
+            const ib = parseInt(item.color.slice(5, 7), 16);
+            const dist = (r - ir) ** 2 + (g - ig) ** 2 + (b - ib) ** 2;
+            if (dist < bestDist) {
+              bestDist = dist;
+              matchedLabel = item.label;
+              matchedColor = item.color;
+            }
+          }
+        }
+
+        results.push({
+          asset,
+          label: matchedLabel,
+          color: matchedColor,
+          rgb: [r, g, b],
+          rawValue,
+          unit: rawGrid?.unit || asset.unit || "",
+        });
+      } catch {
+        // Ignore raster read error for individual layer
+      }
+    }
+    return results;
   }
 
   getInteractiveLayerIds() {

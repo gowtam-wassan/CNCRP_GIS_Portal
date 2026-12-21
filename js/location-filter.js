@@ -50,6 +50,9 @@ export class LocationFilter {
     this.villageEl = document.getElementById("filter-village");
     this.resetEl = document.getElementById("btn-reset-filters");
     this.summaryEl = document.getElementById("filter-summary");
+    this.panelEl = document.getElementById("location-filter-panel");
+    this.bodyEl = document.getElementById("location-filter-body");
+    this.toggleEl = document.getElementById("btn-toggle-filter");
 
     this._bindEvents();
   }
@@ -87,6 +90,12 @@ export class LocationFilter {
 
     this.resetEl?.addEventListener("click", () => {
       this.reset();
+    });
+
+    this.toggleEl?.addEventListener("click", () => {
+      const isCollapsed = this.panelEl?.classList.toggle("location-filter-panel--collapsed");
+      this.bodyEl?.classList.toggle("hidden", isCollapsed);
+      this.toggleEl?.setAttribute("aria-expanded", String(!isCollapsed));
     });
   }
 

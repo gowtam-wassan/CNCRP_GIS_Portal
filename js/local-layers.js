@@ -783,7 +783,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_combined_vulnerability.png",
-    "description": "Combined ICAR-ACASA Vulnerability Index raster map (Chittoor & Anantapur / Sri Sathya Sai).",
+    "description": "Composite index of weighted vulnerabilities (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -828,7 +828,9 @@ export const LOCAL_LAYERS = [
           "color": "#FF0000"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_combined_vulnerability.json",
+    "unit": "Index (1-5)"
   },
   {
     "id": "acasa_combined_exposure",
@@ -837,7 +839,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_combined_exposure.png",
-    "description": "Combined ICAR-ACASA Exposure Index raster map (Chittoor & Anantapur / Sri Sathya Sai).",
+    "description": "Involves mapping commodity-specific density and creating an integrated index using Z-score normalization (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -882,7 +884,9 @@ export const LOCAL_LAYERS = [
           "color": "#FF0000"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_combined_exposure.json",
+    "unit": "Index (1-5)"
   },
   {
     "id": "acasa_combined_hazard",
@@ -891,7 +895,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_combined_hazard.png",
-    "description": "Combined ICAR-ACASA Hazard Index raster map (Chittoor & Anantapur / Sri Sathya Sai).",
+    "description": "Composite index of weighted hazards (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -936,7 +940,9 @@ export const LOCAL_LAYERS = [
           "color": "#FF0000"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_combined_hazard.json",
+    "unit": "Index (1-5)"
   },
   {
     "id": "acasa_combined_rainfall",
@@ -945,7 +951,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_combined_rainfall.png",
-    "description": "Combined ICAR-ACASA Seasonal Rainfall raster map (Chittoor & Anantapur / Sri Sathya Sai).",
+    "description": "Baseline (1984–2013) seasonal rainfall climatology during the crop growing season (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -990,7 +996,9 @@ export const LOCAL_LAYERS = [
           "color": "#08306b"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_combined_rainfall.json",
+    "unit": "mm / Class"
   },
   {
     "id": "acasa_risk_2",
@@ -999,7 +1007,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_2.png",
-    "description": "ICAR-ACASA Maximum Temperature (Climatology) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Baseline (1984–2013) maximum temperature climatology during the crop growing season (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1044,7 +1052,9 @@ export const LOCAL_LAYERS = [
           "color": "#FF0000"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_risk_2.json",
+    "unit": "°C / Class"
   },
   {
     "id": "acasa_risk_3",
@@ -1053,7 +1063,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_3.png",
-    "description": "ICAR-ACASA Minimum Temperature (Climatology) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Baseline (1984–2013) minimum temperature climatology during the crop growing season (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1098,7 +1108,9 @@ export const LOCAL_LAYERS = [
           "color": "#FF0000"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_risk_3.json",
+    "unit": "°C / Class"
   },
   {
     "id": "acasa_risk_9",
@@ -1107,7 +1119,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_9.png",
-    "description": "ICAR-ACASA Irrigation (Vulnerability) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Percentage of crop area under irrigation (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1152,7 +1164,9 @@ export const LOCAL_LAYERS = [
           "color": "#059212"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_risk_9.json",
+    "unit": "%"
   },
   {
     "id": "acasa_risk_10",
@@ -1161,7 +1175,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_10.png",
-    "description": "ICAR-ACASA Volumetric Soil Water (Vulnerability) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Ratio of the volume of water contained in soil to the total volume of that soil (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1206,7 +1220,9 @@ export const LOCAL_LAYERS = [
           "color": "#059212"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_risk_10.json",
+    "unit": "m³/m³"
   },
   {
     "id": "acasa_risk_11",
@@ -1215,7 +1231,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_11.png",
-    "description": "ICAR-ACASA Income (Vulnerability) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Agricultural Gross Domestic Product (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1260,7 +1276,9 @@ export const LOCAL_LAYERS = [
           "color": "#059212"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_risk_11.json",
+    "unit": "Index"
   },
   {
     "id": "acasa_risk_12",
@@ -1269,7 +1287,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_12.png",
-    "description": "ICAR-ACASA Rural infrastructure (Vulnerability) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Represented using nightlight luminosity data (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1314,7 +1332,9 @@ export const LOCAL_LAYERS = [
           "color": "#059212"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_risk_12.json",
+    "unit": "Index"
   },
   {
     "id": "acasa_risk_14",
@@ -1323,7 +1343,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_14.png",
-    "description": "ICAR-ACASA Socio-economic Development Indicator (Vulnerability) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Socio-economic development indicator (Human Development Index) (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1368,7 +1388,9 @@ export const LOCAL_LAYERS = [
           "color": "#059212"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_risk_14.json",
+    "unit": "Index"
   },
   {
     "id": "acasa_risk_20",
@@ -1377,7 +1399,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_20.png",
-    "description": "ICAR-ACASA Risk Index (Indices) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "A composite measure combining hazard, vulnerability, and exposure to assess overall climate risk for a commodity (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1422,7 +1444,9 @@ export const LOCAL_LAYERS = [
           "color": "#FF0000"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_risk_20.json",
+    "unit": "Index (1-5)"
   },
   {
     "id": "acasa_adaptation_112",
@@ -1431,7 +1455,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_112.png",
-    "description": "ICAR-ACASA Adaptation: Stress tolerant varieties (Adaptations) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Crop varieties to tolerate specific climate stress; here water stress (drought) tolerant varieties (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1472,7 +1496,9 @@ export const LOCAL_LAYERS = [
           "color": "#00441b"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_112.json",
+    "unit": "Suitability"
   },
   {
     "id": "acasa_adaptation_113",
@@ -1481,7 +1507,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_113.png",
-    "description": "ICAR-ACASA Adaptation: Broadbed and furrow (Adaptations) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "A resource conservation technology which involves creating broad raised beds separated by furrows, allowing for better water infiltration, reduced waterlogging, and improved root aeration (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1522,7 +1548,9 @@ export const LOCAL_LAYERS = [
           "color": "#00441b"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_113.json",
+    "unit": "Suitability"
   },
   {
     "id": "acasa_adaptation_114",
@@ -1531,7 +1559,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_114.png",
-    "description": "ICAR-ACASA Adaptation: Fertilizer intensification (Adaptations) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Fertilizer intensification to meet the nutrient demands for optimal crop growth. In rainfed areas, it is assumed that it is used with supplemental irrigation (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1572,7 +1600,9 @@ export const LOCAL_LAYERS = [
           "color": "#00441b"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_114.json",
+    "unit": "Suitability"
   },
   {
     "id": "acasa_adaptation_115",
@@ -1581,7 +1611,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_115.png",
-    "description": "ICAR-ACASA Adaptation: Precision fertilizer management (Adaptations) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "A high-tech approach using information technology to optimize fertilizer application to match crop nutrient demand. In rainfed areas, it is assumed that it is used with supplemental irrigation (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1622,7 +1652,9 @@ export const LOCAL_LAYERS = [
           "color": "#00441b"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_115.json",
+    "unit": "Suitability"
   },
   {
     "id": "acasa_adaptation_116",
@@ -1631,7 +1663,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_116.png",
-    "description": "ICAR-ACASA Adaptation: Supplemental irrigation (Adaptations) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Life saving irrigation provided to crops during periods of insufficient rainfall (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1672,7 +1704,9 @@ export const LOCAL_LAYERS = [
           "color": "#00441b"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_116.json",
+    "unit": "Suitability"
   },
   {
     "id": "acasa_adaptation_117",
@@ -1681,7 +1715,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_117.png",
-    "description": "ICAR-ACASA Adaptation: Sprinkler irrigation (Adaptations) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Pressurized irrigation method that sprays water into the air and distributes it over the soil surface in the form of droplets ensuring uniform water application across the field (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1722,7 +1756,9 @@ export const LOCAL_LAYERS = [
           "color": "#00441b"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_117.json",
+    "unit": "Suitability"
   },
   {
     "id": "acasa_adaptation_118",
@@ -1731,7 +1767,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_118.png",
-    "description": "ICAR-ACASA Adaptation: Precision water management  (Drip irrigation) (Adaptations) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Drip or trickle irrigation allows water to drip slowly to the roots of plants, either onto the soil surface or directly onto the root zone, through a network of valves, pipes, tubing, and emitters (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1772,7 +1808,9 @@ export const LOCAL_LAYERS = [
           "color": "#00441b"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_118.json",
+    "unit": "Suitability"
   },
   {
     "id": "acasa_adaptation_119",
@@ -1781,7 +1819,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_119.png",
-    "description": "ICAR-ACASA Adaptation: ICT  linked management (Adaptations) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "A modern technological approach that integrates information technology on crop conditions, soil properties, weather, and forecasts to optimize the timing and application of all inputs (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1822,7 +1860,9 @@ export const LOCAL_LAYERS = [
           "color": "#00441b"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_119.json",
+    "unit": "Suitability"
   },
   {
     "id": "acasa_adaptation_120",
@@ -1831,7 +1871,7 @@ export const LOCAL_LAYERS = [
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_120.png",
-    "description": "ICAR-ACASA Adaptation: Crop insurance (Adaptations) for Chittoor & Anantapur / Sri Sathya Sai.",
+    "description": "Provision of risk transfer services to farmers against crop losses (ICAR-ACASA).",
     "default_visible": false,
     "opacity": 0.75,
     "crs": "EPSG:4326",
@@ -1872,6 +1912,8 @@ export const LOCAL_LAYERS = [
           "color": "#00441b"
         }
       ]
-    }
+    },
+    "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_120.json",
+    "unit": "Suitability"
   }
 ];

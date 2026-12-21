@@ -86,15 +86,22 @@
         </div>
 
         <!-- Location Filter Panel (State, District, Block, GP, Village from CNCRP_block1.csv) -->
-        <section class="location-filter-panel" aria-label="Location Filter">
+        <section id="location-filter-panel" class="location-filter-panel" aria-label="Location Filter">
           <div class="filter-header">
             <h3 class="filter-title">Location Filter</h3>
-            <button id="btn-reset-filters" class="filter-reset-btn" type="button" title="Reset location filters">
-              Reset
-            </button>
+            <div class="filter-header__actions">
+              <button id="btn-reset-filters" class="filter-reset-btn" type="button" title="Reset location filters">
+                Reset
+              </button>
+              <button id="btn-toggle-filter" class="filter-toggle-btn" type="button" aria-expanded="true"
+                aria-controls="location-filter-body" title="Collapse or expand location filter">
+                <i data-lucide="chevron-down"></i>
+              </button>
+            </div>
           </div>
 
-          <div class="filter-grid">
+          <div id="location-filter-body" class="location-filter-body">
+            <div class="filter-grid">
             <div class="filter-field">
               <label for="filter-state">State</label>
               <select id="filter-state" class="filter-select" aria-label="Filter by State">
@@ -131,7 +138,8 @@
             </div>
           </div>
 
-          <div id="filter-summary" class="filter-summary">Loading villages...</div>
+            <div id="filter-summary" class="filter-summary">Loading villages...</div>
+          </div>
         </section>
 
         <div id="layer-catalog-container" class="catalog-tree">
