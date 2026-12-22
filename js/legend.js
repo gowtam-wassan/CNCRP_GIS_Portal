@@ -51,5 +51,15 @@ export function renderLegends(activeLayers) {
     group.appendChild(list);
     container.appendChild(group);
   }
+
+  const sources = Array.from(
+    new Set(layersWithLegend.map((l) => l.source).filter(Boolean))
+  );
+  if (sources.length > 0) {
+    const srcEl = document.createElement("div");
+    srcEl.className = "legend-source";
+    srcEl.textContent = `Source: ${sources.join("; ")}`;
+    container.appendChild(srcEl);
+  }
 }
 

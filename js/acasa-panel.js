@@ -255,7 +255,7 @@ export class AcasaPanel {
       </div>
 
       <div class="acasa-card">
-        <h4 class="acasa-card__title">ACASA Climate &amp; Risk Maps</h4>
+        <h4 class="acasa-card__title">Climate &amp; Risk Maps</h4>
         <div class="acasa-raster-list">
           ${overlaysHtml || `<p class="muted-text">No raster maps available.</p>`}
         </div>

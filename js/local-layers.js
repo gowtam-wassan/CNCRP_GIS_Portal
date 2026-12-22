@@ -8,11 +8,11 @@ export const LOCAL_CATEGORIES = [
   "Hydrology & Water",
   "Land Cover & Degradation",
   "Soil Properties",
-  "ACASA Climate & Risk Maps",
-  "ACASA Climatology",
-  "ACASA Vulnerability",
-  "ACASA Indices",
-  "ACASA Adaptations"
+  "Climate & Risk Maps",
+  "Climatology",
+  "Vulnerability",
+  "Indices",
+  "Adaptations"
 ];
 
 export const LOCAL_LAYERS = [
@@ -960,7 +960,7 @@ export const LOCAL_LAYERS = [
   {
     "id": "acasa_combined_vulnerability",
     "name": "Vulnerability Index",
-    "category": "ACASA Climate & Risk Maps",
+    "category": "Climate & Risk Maps",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_combined_vulnerability.png",
@@ -1011,12 +1011,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_combined_vulnerability.json",
-    "unit": "Index (1-5)"
+    "unit": "Index (1-5)",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_combined_exposure",
     "name": "Exposure Index",
-    "category": "ACASA Climate & Risk Maps",
+    "category": "Climate & Risk Maps",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_combined_exposure.png",
@@ -1067,12 +1068,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_combined_exposure.json",
-    "unit": "Index (1-5)"
+    "unit": "Index (1-5)",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_combined_hazard",
     "name": "Hazard Index",
-    "category": "ACASA Climate & Risk Maps",
+    "category": "Climate & Risk Maps",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_combined_hazard.png",
@@ -1123,12 +1125,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_combined_hazard.json",
-    "unit": "Index (1-5)"
+    "unit": "Index (1-5)",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_combined_rainfall",
     "name": "Seasonal Rainfall",
-    "category": "ACASA Climate & Risk Maps",
+    "category": "Climate & Risk Maps",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_combined_rainfall.png",
@@ -1179,12 +1182,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_combined_rainfall.json",
-    "unit": "mm / Class"
+    "unit": "mm / Class",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_risk_2",
     "name": "Maximum Temperature",
-    "category": "ACASA Climatology",
+    "category": "Climatology",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_2.png",
@@ -1235,12 +1239,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_risk_2.json",
-    "unit": "°C / Class"
+    "unit": "°C / Class",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_risk_3",
     "name": "Minimum Temperature",
-    "category": "ACASA Climatology",
+    "category": "Climatology",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_3.png",
@@ -1291,12 +1296,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_risk_3.json",
-    "unit": "°C / Class"
+    "unit": "°C / Class",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_risk_9",
     "name": "Irrigation",
-    "category": "ACASA Vulnerability",
+    "category": "Vulnerability",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_9.png",
@@ -1347,12 +1353,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_risk_9.json",
-    "unit": "%"
+    "unit": "%",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_risk_10",
     "name": "Volumetric Soil Water",
-    "category": "ACASA Vulnerability",
+    "category": "Vulnerability",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_10.png",
@@ -1403,12 +1410,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_risk_10.json",
-    "unit": "m³/m³"
+    "unit": "m³/m³",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_risk_11",
     "name": "Income",
-    "category": "ACASA Vulnerability",
+    "category": "Vulnerability",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_11.png",
@@ -1459,12 +1467,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_risk_11.json",
-    "unit": "Index"
+    "unit": "Index",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_risk_12",
     "name": "Rural infrastructure",
-    "category": "ACASA Vulnerability",
+    "category": "Vulnerability",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_12.png",
@@ -1515,12 +1524,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_risk_12.json",
-    "unit": "Index"
+    "unit": "Index",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_risk_14",
     "name": "Socio-economic Development Indicator",
-    "category": "ACASA Vulnerability",
+    "category": "Vulnerability",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_14.png",
@@ -1571,12 +1581,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_risk_14.json",
-    "unit": "Index"
+    "unit": "Index",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_risk_20",
     "name": "Risk Index",
-    "category": "ACASA Indices",
+    "category": "Indices",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_risk_20.png",
@@ -1627,12 +1638,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_risk_20.json",
-    "unit": "Index (1-5)"
+    "unit": "Index (1-5)",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_adaptation_112",
     "name": "Adaptation: Stress tolerant varieties",
-    "category": "ACASA Adaptations",
+    "category": "Adaptations",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_112.png",
@@ -1679,12 +1691,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_112.json",
-    "unit": "Suitability"
+    "unit": "Suitability",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_adaptation_113",
     "name": "Adaptation: Broadbed and furrow",
-    "category": "ACASA Adaptations",
+    "category": "Adaptations",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_113.png",
@@ -1731,12 +1744,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_113.json",
-    "unit": "Suitability"
+    "unit": "Suitability",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_adaptation_114",
     "name": "Adaptation: Fertilizer intensification",
-    "category": "ACASA Adaptations",
+    "category": "Adaptations",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_114.png",
@@ -1783,12 +1797,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_114.json",
-    "unit": "Suitability"
+    "unit": "Suitability",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_adaptation_115",
     "name": "Adaptation: Precision fertilizer management",
-    "category": "ACASA Adaptations",
+    "category": "Adaptations",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_115.png",
@@ -1835,12 +1850,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_115.json",
-    "unit": "Suitability"
+    "unit": "Suitability",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_adaptation_116",
     "name": "Adaptation: Supplemental irrigation",
-    "category": "ACASA Adaptations",
+    "category": "Adaptations",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_116.png",
@@ -1887,12 +1903,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_116.json",
-    "unit": "Suitability"
+    "unit": "Suitability",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_adaptation_117",
     "name": "Adaptation: Sprinkler irrigation",
-    "category": "ACASA Adaptations",
+    "category": "Adaptations",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_117.png",
@@ -1939,12 +1956,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_117.json",
-    "unit": "Suitability"
+    "unit": "Suitability",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_adaptation_118",
     "name": "Adaptation: Precision water management  (Drip irrigation)",
-    "category": "ACASA Adaptations",
+    "category": "Adaptations",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_118.png",
@@ -1991,12 +2009,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_118.json",
-    "unit": "Suitability"
+    "unit": "Suitability",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_adaptation_119",
     "name": "Adaptation: ICT  linked management",
-    "category": "ACASA Adaptations",
+    "category": "Adaptations",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_119.png",
@@ -2043,12 +2062,13 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_119.json",
-    "unit": "Suitability"
+    "unit": "Suitability",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   },
   {
     "id": "acasa_adaptation_120",
     "name": "Adaptation: Crop insurance",
-    "category": "ACASA Adaptations",
+    "category": "Adaptations",
     "type": "raster",
     "geometryType": "raster",
     "url": "assets/rasters/acasa_adaptation_120.png",
@@ -2095,6 +2115,7 @@ export const LOCAL_LAYERS = [
       ]
     },
     "rawGridUrl": "assets/data/acasa_grids/acasa_adaptation_120.json",
-    "unit": "Suitability"
+    "unit": "Suitability",
+    "source": "ICAR-ACASA India (https://icar-acasa.in)"
   }
 ];

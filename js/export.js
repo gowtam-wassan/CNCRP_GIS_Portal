@@ -318,7 +318,11 @@ function composeCartographicCanvas({ map, mapCanvas, layerManager, width, height
 
   // Footer
   const bounds = map.getBounds();
-  const extText = `Extent: ${bounds.getWest().toFixed(4)}°E, ${bounds.getSouth().toFixed(4)}°N to ${bounds.getEast().toFixed(4)}°E, ${bounds.getNorth().toFixed(4)}°N   |   CRS: EPSG:4326`;
+  const activeSources = Array.from(
+    new Set(activeAssets.map((a) => a.source).filter(Boolean))
+  );
+  const sourceText = activeSources.length ? `   |   Source: ${activeSources.join("; ")}` : "";
+  const extText = `Extent: ${bounds.getWest().toFixed(4)}°E, ${bounds.getSouth().toFixed(4)}°N to ${bounds.getEast().toFixed(4)}°E, ${bounds.getNorth().toFixed(4)}°N   |   CRS: EPSG:4326${sourceText}`;
   ctx.fillStyle = "#475569";
   ctx.font = `500 ${Math.round(12 * sf)}px "Segoe UI", sans-serif`;
   ctx.textAlign = "left";
