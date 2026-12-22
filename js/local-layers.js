@@ -5,6 +5,7 @@
 export const LOCAL_CATEGORIES = [
   "Administrative Boundaries",
   "Hydrogeology & Geology",
+  "Hydrology & Water",
   "Land Cover & Degradation",
   "Soil Properties",
   "ACASA Climate & Risk Maps",
@@ -477,6 +478,104 @@ export const LOCAL_LAYERS = [
     }
   },
   {
+    "id": "drainage_network",
+    "name": "Drainage Network",
+    "category": "Hydrology & Water",
+    "type": "vector",
+    "geometryType": "line",
+    "url": "assets/vectors/Drainage_Network.geojson",
+    "description": "Stream and drainage network classified by stream order (ORDER 1–5).",
+    "default_visible": false,
+    "opacity": 0.9,
+    "crs": "EPSG:4326",
+    "style": {
+      "mode": "categorized",
+      "property": "ORDER",
+      "categories": [
+        {
+          "value": 1,
+          "label": "Order 1 (Headwater)",
+          "color": "#7dd3fc"
+        },
+        {
+          "value": 2,
+          "label": "Order 2",
+          "color": "#38bdf8"
+        },
+        {
+          "value": 3,
+          "label": "Order 3",
+          "color": "#0284c7"
+        },
+        {
+          "value": 4,
+          "label": "Order 4",
+          "color": "#1d4ed8"
+        },
+        {
+          "value": 5,
+          "label": "Order 5",
+          "color": "#1e3a8a"
+        }
+      ],
+      "defaultColor": "#38bdf8",
+      "lineWidthProperty": "ORDER"
+    },
+    "legend": {
+      "items": [
+        {
+          "label": "Stream Order 1",
+          "color": "#7dd3fc"
+        },
+        {
+          "label": "Stream Order 2",
+          "color": "#38bdf8"
+        },
+        {
+          "label": "Stream Order 3",
+          "color": "#0284c7"
+        },
+        {
+          "label": "Stream Order 4",
+          "color": "#1d4ed8"
+        },
+        {
+          "label": "Stream Order 5",
+          "color": "#1e3a8a"
+        }
+      ]
+    }
+  },
+  {
+    "id": "watersheds",
+    "name": "Watersheds",
+    "category": "Hydrology & Water",
+    "type": "vector",
+    "geometryType": "polygon",
+    "url": "assets/vectors/Watershed.geojson",
+    "description": "Watershed boundaries styled from Watersheds.qml with watershed codes.",
+    "default_visible": false,
+    "opacity": 1,
+    "crs": "EPSG:4326",
+    "labelField": "wsconc",
+    "style": {
+      "mode": "single",
+      "noFill": true,
+      "color": "#8b4513",
+      "outlineColor": "#8b4513",
+      "outlineWidth": 2
+    },
+    "legend": {
+      "items": [
+        {
+          "label": "Watershed Boundary",
+          "color": "transparent",
+          "stroke": "#8b4513"
+        }
+      ]
+    }
+  },
+  {
     "id": "land_degradation",
     "name": "Land Degradation (2015-16)",
     "category": "Land Cover & Degradation",
@@ -538,6 +637,88 @@ export const LOCAL_LAYERS = [
         {
           "label": "Salinisation / Alkalisation -Sodic - Severe",
           "color": "#55f24e"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lulc_2025_2026",
+    "name": "LULC (2025-26)",
+    "category": "Land Cover & Degradation",
+    "type": "raster",
+    "geometryType": "raster",
+    "url": "assets/rasters/lulc_2025_2026.png",
+    "description": "Land Use / Land Cover (2025–26) styled from LULC_2025_26.qml.txt.",
+    "default_visible": false,
+    "opacity": 0.78,
+    "crs": "EPSG:4326",
+    "coordinates": [
+      [
+        78.130612,
+        13.991081
+      ],
+      [
+        78.80372,
+        13.991081
+      ],
+      [
+        78.80372,
+        13.523148
+      ],
+      [
+        78.130612,
+        13.523148
+      ]
+    ],
+    "legend": {
+      "items": [
+        {
+          "label": "Built Up",
+          "color": "#ff0000"
+        },
+        {
+          "label": "Kharif Water",
+          "color": "#74ccf4"
+        },
+        {
+          "label": "Kharif & Rabi Water",
+          "color": "#1ca3ec"
+        },
+        {
+          "label": "Kharif, Rabi & Zaid Water",
+          "color": "#0f5e9c"
+        },
+        {
+          "label": "Crops",
+          "color": "#f1c232"
+        },
+        {
+          "label": "Trees",
+          "color": "#38761d"
+        },
+        {
+          "label": "Barren Land",
+          "color": "#a9a9a9"
+        },
+        {
+          "label": "Single Kharif Cropping",
+          "color": "#bad93e"
+        },
+        {
+          "label": "Single Non-Kharif Cropping",
+          "color": "#f59d22"
+        },
+        {
+          "label": "Double Cropping",
+          "color": "#ff9371"
+        },
+        {
+          "label": "Triple / Annual / Perennial Cropping",
+          "color": "#b3561d"
+        },
+        {
+          "label": "Shrubs & Scrubs",
+          "color": "#a9a9a9"
         }
       ]
     }

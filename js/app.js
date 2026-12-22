@@ -134,6 +134,14 @@ function formatFeaturePopup(layerId, props) {
     add("Sym ID", "symid");
     add("Type", "l2descript");
     add("Category", "l1descript");
+  } else if (layerId.includes("drainage_network")) {
+    add("Stream Order", "ORDER");
+    add("Type", "stream_typ");
+    add("Network ID", "network");
+  } else if (layerId.includes("watershed")) {
+    add("Watershed Code", "wsconc");
+    add("Sub-basin", "sbcode");
+    add("Area (sq. km)", "area_sqkm");
   }
 
   if (rows.length === 0) {

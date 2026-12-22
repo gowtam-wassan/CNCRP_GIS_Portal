@@ -57,10 +57,10 @@ function buildColorExpression(style) {
 }
 
 function buildLineWidthExpression(style) {
-  if (style?.lineWidthProperty === "strahler") {
+  if (style?.lineWidthProperty === "strahler" || style?.lineWidthProperty === "ORDER") {
     return [
       "match",
-      ["get", "strahler"],
+      ["get", style.lineWidthProperty],
       1, 1.0,
       2, 1.6,
       3, 2.2,
