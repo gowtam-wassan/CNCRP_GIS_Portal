@@ -331,11 +331,129 @@ function composeCartographicCanvas({ map, mapCanvas, layerManager, width, height
   return out;
 }
 
+function waitForMapSettled(map, ms = 1200) {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      resolve();
+    };
+    map.once("idle", finish);
+    map.triggerRepaint();
+    setTimeout(finish, ms);
+  });
+}
+
+function addGpSummaryPage(doc, gpFeature, acasaProfile, isFirstPage) {
+  if (!isFirstPage) doc.addPage("a4", "landscape");
+  const w = doc.internal.pageSize.getWidth();
+  const h = doc.internal.pageSize.getHeight();
+  const props = gpFeature.properties || {};
+  const gpName = props.Name || "GP";
+  const district = props.District || "";
+  const acres = props.area ? (Number(props.area) * 247.105381).toFixed(2) : "--";
+
+  doc.setDrawColor(24, 36, 76);
+  doc.setLineWidth(0.7);
+  doc.rect(8, 8, w - 16, h - 16);
+
+  doc.setFillColor(24, 36, 76);
+  doc.rect(8, 8, w - 16, 26, "F");
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(18);
+  doc.text(`CNCRP GIS Portal — ${gpName} GP Atlas Report`, 16, 21);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.text(`District: ${district}   |   Area: ${acres} acres   |   Generated: ${new Date().toLocaleDateString("en-IN")}`, 16, 29);
+
+  doc.setTextColor(24, 36, 76);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  let y = 46;
+  doc.text("Gram Panchayat Summary & ICAR-ACASA Climate Profile", 16, y);
+  y += 8;
+
+  if (acasaProfile?.crops?.length) {
+    doc.setFontSize(9.5);
+    doc.setFont("helvetica", "normal");
+    doc.setTextColor(71, 85, 105);
+    doc.text(
+      `ACASA District Mapping: ${acasaProfile.acasaDistrictName}  |  Centroid: ${acasaProfile.centroid[1].toFixed(4)}°N, ${acasaProfile.centroid[0].toFixed(4)}°E`,
+      16,
+      y
+    );
+    y += 8;
+
+    const riskLabels = ["Risk Index", "Hazard Index", "Exposure Index", "Vulnerability Index", "Seasonal Rainfall", "Heat Stress"];
+    const classNames = { 0: "Nil", 1: "Very Low", 2: "Low", 3: "Medium", 4: "High", 5: "Very High" };
+
+    doc.setFont("helvetica", "bold");
+    doc.setFillColor(241, 245, 249);
+    doc.rect(16, y, w - 32, 8, "F");
+    doc.setTextColor(24, 36, 76);
+    doc.text("Crop", 19, y + 5.5);
+    let colX = 52;
+    for (const rl of riskLabels) {
+      doc.text(rl.replace(" Index", ""), colX, y + 5.5);
+      colX += 37;
+    }
+    y += 9;
+
+    doc.setFont("helvetica", "normal");
+    for (const crop of acasaProfile.crops) {
+      doc.setTextColor(30, 41, 59);
+      doc.text(crop.commodity, 19, y + 5);
+      let cx = 52;
+      for (const rl of riskLabels) {
+        const rObj = crop.risks?.find((r) => r.risk === rl);
+        const pv = rObj?.scenarios?.Baseline?.gpPixelValue;
+        const txt = pv !== null && pv !== undefined ? `${classNames[Math.round(pv)] || pv} (${pv})` : "--";
+        doc.text(txt, cx, y + 5);
+        cx += 37;
+      }
+      doc.setDrawColor(226, 232, 240);
+      doc.line(16, y + 7.5, w - 16, y + 7.5);
+      y += 9;
+    }
+  } else {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(10);
+    doc.text("All thematic raster, vector, and ACASA climate maps with legends follow on the next pages.", 16, y);
+  }
+
+  doc.setFontSize(9);
+  doc.setTextColor(100, 116, 139);
+  doc.text("Note: Each following page displays one thematic/climate layer clipped to this GP extent with its cartographic legend.", 16, h - 14);
+}
+
 export function initExportPanel({ map, layerManager }) {
   const container = document.getElementById("export-panel-container");
   if (!container) return;
 
   container.innerHTML = `
+    <div class="export-group">
+      <h4>Full GP Map &amp; Legend PDF Report</h4>
+      <div class="form-field">
+        <label for="pdf-gp-scope">GP Selection</label>
+        <select id="pdf-gp-scope">
+          <option value="both">Both GPs (Kanduru &amp; Talamarlavandla Palle)</option>
+          <option value="Kanduru">Kanduru (Chittoor)</option>
+          <option value="Talamarlavandla Palle">Talamarlavandla Palle (Sri Sathya Sai)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="pdf-layer-scope">Layers to Include</label>
+        <select id="pdf-layer-scope">
+          <option value="all">All Portal Layers (Vectors, Rasters &amp; ACASA)</option>
+          <option value="active">Currently Active Layers Only</option>
+        </select>
+      </div>
+      <button id="btn-export-pdf-report" class="btn-primary" type="button">Download Full PDF Report</button>
+      <div id="pdf-export-status" class="muted-text" style="font-size:0.75rem;margin-top:6px;"></div>
+    </div>
+
     <div class="export-group">
       <h4>Map Image Export (JPG / PNG)</h4>
       <div class="form-field">
@@ -383,6 +501,171 @@ export function initExportPanel({ map, layerManager }) {
   };
 
   document.querySelector('[data-tab="export"]')?.addEventListener("click", refreshLayerOptions);
+
+  document.getElementById("btn-export-pdf-report")?.addEventListener("click", async () => {
+    const jsPdfLib = window.jspdf;
+    if (!jsPdfLib?.jsPDF) {
+      showToast("PDF library (jsPDF) not loaded.", "error");
+      return;
+    }
+
+    const btn = document.getElementById("btn-export-pdf-report");
+    const statusEl = document.getElementById("pdf-export-status");
+    const gpScope = document.getElementById("pdf-gp-scope")?.value || "both";
+    const layerScope = document.getElementById("pdf-layer-scope")?.value || "all";
+    const allCatalogLayers = window.portalCatalog?.catalogue?.layers || [];
+
+    const basemapSel = document.getElementById("basemap-select");
+    const origBasemap = basemapSel?.value || "google_satellite";
+    const origCenter = map.getCenter();
+    const origZoom = map.getZoom();
+    const origActiveAssets = layerManager.getActiveAssets();
+
+    btn.disabled = true;
+    btn.textContent = "Preparing PDF...";
+
+    try {
+      // Ensure CORS-safe basemap for canvas export
+      try {
+        map.getCanvas().toDataURL("image/jpeg", 0.5);
+      } catch {
+        if (basemapSel) {
+          basemapSel.value = "carto_positron";
+          basemapSel.dispatchEvent(new Event("change"));
+          await waitForMapSettled(map, 1800);
+        }
+      }
+
+      const gpAsset = allCatalogLayers.find((l) => l.id === "gp_boundaries");
+      const vpAsset = allCatalogLayers.find((l) => l.id === "village_points");
+      const gpData = await layerManager.loadGeoJson(gpAsset);
+      const allGpFeatures = gpData?.features || [];
+      const targetGps =
+        gpScope === "both"
+          ? allGpFeatures
+          : allGpFeatures.filter((f) => f.properties?.Name === gpScope);
+
+      if (!targetGps.length) {
+        throw new Error("No GP boundaries found.");
+      }
+
+      const baseIds = new Set(["gp_boundaries", "village_points"]);
+      const candidateLayers =
+        layerScope === "active"
+          ? origActiveAssets.filter((l) => !baseIds.has(l.id))
+          : allCatalogLayers.filter((l) => !baseIds.has(l.id));
+
+      const acasaProfiles = window.portalAcasa?.data?.gpProfiles || [];
+      const doc = new jsPdfLib.jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      const totalSteps = targetGps.length * Math.max(1, candidateLayers.length);
+      let step = 0;
+      let isFirstPage = true;
+
+      // Clear non-base active layers first
+      for (const a of origActiveAssets) {
+        if (!baseIds.has(a.id)) layerManager.removeLayer(a.id);
+      }
+      if (gpAsset && !layerManager.activeLayers.has(gpAsset.id)) {
+        await layerManager.toggleLayer(gpAsset, true);
+      }
+      if (vpAsset && !layerManager.activeLayers.has(vpAsset.id)) {
+        await layerManager.toggleLayer(vpAsset, true);
+      }
+
+      for (const gpFeat of targetGps) {
+        const gpName = gpFeat.properties?.Name || "GP";
+        const district = gpFeat.properties?.District || "";
+        const acres = gpFeat.properties?.area ? (Number(gpFeat.properties.area) * 247.105381).toFixed(2) : "--";
+        const acasaProf = acasaProfiles.find((p) => p.gpName === gpName);
+
+        addGpSummaryPage(doc, gpFeat, acasaProf, isFirstPage);
+        isFirstPage = false;
+
+        layerManager.setFilterActive(true);
+        layerManager.applyFilter("gp_boundaries", ["==", ["get", "Name"], gpName]);
+        layerManager.applyFilter("village_points", ["==", ["get", "GP"], gpName]);
+        layerManager.fitToFeatures([gpFeat], { padding: 48, maxZoom: 13, duration: 0 });
+        await waitForMapSettled(map, 1200);
+
+        if (candidateLayers.length === 0) {
+          const mapCanvas = await captureMapCanvas(map);
+          const composed = composeCartographicCanvas({
+            map,
+            mapCanvas,
+            layerManager,
+            width: 1600,
+            height: 900,
+            title: `${gpName} GP — Administrative Map`,
+          });
+          doc.addPage("a4", "landscape");
+          doc.addImage(composed.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, 297, 210);
+          continue;
+        }
+
+        for (const lyr of candidateLayers) {
+          step++;
+          if (statusEl) statusEl.textContent = `Rendering ${step} / ${totalSteps}: ${gpName} — ${lyr.name}`;
+          btn.textContent = `Exporting (${step}/${totalSteps})...`;
+
+          const prevSkipFit = layerManager.filterActive;
+          layerManager.setFilterActive(true);
+          await layerManager.toggleLayer(lyr, true);
+          // Re-fit to GP in case COG/raster fit ran
+          layerManager.fitToFeatures([gpFeat], { padding: 48, maxZoom: 13, duration: 0 });
+          await waitForMapSettled(map, lyr.type === "vector" ? 900 : 750);
+
+          const mapCanvas = await captureMapCanvas(map);
+          const composed = composeCartographicCanvas({
+            map,
+            mapCanvas,
+            layerManager,
+            width: 1600,
+            height: 900,
+            title: `${gpName} GP — ${lyr.name}`,
+          });
+          doc.addPage("a4", "landscape");
+          doc.addImage(composed.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, 297, 210);
+
+          layerManager.removeLayer(lyr.id);
+          layerManager.setFilterActive(prevSkipFit);
+        }
+      }
+
+      const fileName =
+        gpScope === "both"
+          ? "CNCRP_Both_GPs_Full_Map_Report.pdf"
+          : `CNCRP_${gpScope.replace(/[^a-z0-9]+/gi, "_")}_Map_Report.pdf`;
+      doc.save(fileName);
+      showToast(`Downloaded ${fileName} (${doc.getNumberOfPages()} pages).`, "success", 5000);
+    } catch (err) {
+      showToast(`PDF export failed: ${err.message}`, "error", 6000);
+    } finally {
+      // Restore original portal state
+      for (const a of layerManager.getActiveAssets()) {
+        if (!origActiveAssets.some((o) => o.id === a.id)) {
+          layerManager.removeLayer(a.id);
+        }
+      }
+      for (const a of origActiveAssets) {
+        if (!layerManager.activeLayers.has(a.id)) {
+          await layerManager.toggleLayer(a, true);
+        }
+      }
+      layerManager.applyFilter("gp_boundaries", null);
+      layerManager.applyFilter("village_points", null);
+      layerManager.setFilterActive(false);
+
+      if (basemapSel && basemapSel.value !== origBasemap) {
+        basemapSel.value = origBasemap;
+        basemapSel.dispatchEvent(new Event("change"));
+      }
+      map.jumpTo({ center: origCenter, zoom: origZoom });
+
+      btn.disabled = false;
+      btn.textContent = "Download Full PDF Report";
+      if (statusEl) statusEl.textContent = "";
+    }
+  });
 
   document.getElementById("btn-export-image")?.addEventListener("click", async () => {
     const fmt = document.getElementById("img-format").value;
