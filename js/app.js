@@ -142,6 +142,14 @@ function formatFeaturePopup(layerId, props) {
     add("Watershed Code", "wsconc");
     add("Sub-basin", "sbcode");
     add("Area (sq. km)", "area_sqkm");
+  } else if (layerId.includes("mgnrega")) {
+    add("Work Name", "work_name");
+    add("Category", "work_cat_name");
+    add("Status", "pro_status");
+    add("Financial Year", "fin_year");
+    add("Work Code", "work_code");
+    add("GP", "gp_name");
+    add("District", "district");
   }
 
   if (rows.length === 0) {

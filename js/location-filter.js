@@ -265,6 +265,12 @@ export class LocationFilter {
         : null;
     this.layerManager?.applyFilter(GP_LAYER_ID, gpFilterExpr);
 
+    const mgnregaFilterExpr =
+      conditions.length > 0 && matchingGpNames.length > 0
+        ? ["in", ["get", "gp_name"], ["literal", matchingGpNames]]
+        : null;
+    this.layerManager?.applyFilter("mgnrega", mgnregaFilterExpr);
+
     // Zoom logic:
     // 1. If a specific Village is selected -> zoom to that Village point
     // 2. If only State is selected -> zoom to State extent (e.g., Andhra Pradesh)

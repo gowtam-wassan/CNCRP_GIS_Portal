@@ -4,6 +4,7 @@
 
 export const LOCAL_CATEGORIES = [
   "Administrative Boundaries",
+  "Rural Works & Assets",
   "Hydrogeology & Geology",
   "Hydrology & Water",
   "Land Cover & Degradation",
@@ -70,6 +71,123 @@ export const LOCAL_LAYERS = [
           "label": "Village Point",
           "color": "#ef4444",
           "stroke": "#ffffff"
+        }
+      ]
+    }
+  },
+  {
+    "id": "mgnrega",
+    "name": "MGNREGA",
+    "category": "Rural Works & Assets",
+    "type": "vector",
+    "geometryType": "point",
+    "url": "assets/vectors/MGNREGA.geojson",
+    "description": "Geo-tagged MGNREGA works across Kanduru and Talamarlavandla Palle GPs (1,554 works) categorized by work category.",
+    "source": "Gram Manchitra (https://grammanchitra.gov.in)",
+    "default_visible": false,
+    "opacity": 0.9,
+    "crs": "EPSG:4326",
+    "style": {
+      "mode": "categorized",
+      "property": "work_cat_name",
+      "categories": [
+        {
+          "value": "Water Conservation and Water Harvesting",
+          "label": "Water Conservation & Harvesting",
+          "color": "#0284c7"
+        },
+        {
+          "value": "Renovation of traditional water bodies",
+          "label": "Renovation of Traditional Water Bodies",
+          "color": "#0ea5e9"
+        },
+        {
+          "value": "Micro Irrigation Works",
+          "label": "Micro Irrigation Works",
+          "color": "#06b6d4"
+        },
+        {
+          "value": "Drought Proofing",
+          "label": "Drought Proofing",
+          "color": "#16a34a"
+        },
+        {
+          "value": "Land Development",
+          "label": "Land Development",
+          "color": "#84cc16"
+        },
+        {
+          "value": "Works on Individuals Land (Category IV)",
+          "label": "Works on Individuals Land (Cat IV)",
+          "color": "#eab308"
+        },
+        {
+          "value": "Rural Connectivity",
+          "label": "Rural Connectivity",
+          "color": "#f97316"
+        },
+        {
+          "value": "Rural Sanitation",
+          "label": "Rural Sanitation",
+          "color": "#a855f7"
+        },
+        {
+          "value": "Anganwadi/Other Rural Infrastructure",
+          "label": "Anganwadi / Rural Infrastructure",
+          "color": "#ec4899"
+        },
+        {
+          "value": "Fisheries",
+          "label": "Fisheries",
+          "color": "#14b8a6"
+        }
+      ],
+      "defaultColor": "#64748b",
+      "radius": 5,
+      "strokeColor": "#ffffff",
+      "strokeWidth": 1.2
+    },
+    "legend": {
+      "items": [
+        {
+          "label": "Water Conservation & Harvesting",
+          "color": "#0284c7"
+        },
+        {
+          "label": "Renovation of Traditional Water Bodies",
+          "color": "#0ea5e9"
+        },
+        {
+          "label": "Micro Irrigation Works",
+          "color": "#06b6d4"
+        },
+        {
+          "label": "Drought Proofing",
+          "color": "#16a34a"
+        },
+        {
+          "label": "Land Development",
+          "color": "#84cc16"
+        },
+        {
+          "label": "Works on Individuals Land (Cat IV)",
+          "color": "#eab308"
+        },
+        {
+          "label": "Rural Connectivity",
+          "color": "#f97316"
+        },
+        {
+          "label": "Rural Sanitation",
+          "color": "#a855f7"
+        },
+        {
+          "label": "Anganwadi / Rural Infrastructure",
+          "color": "#ec4899"
+        },
+        {
+          "label": "Fisheries",
+          "color": "#14b8a6"
         }
       ]
     }
