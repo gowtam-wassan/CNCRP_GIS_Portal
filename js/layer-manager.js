@@ -82,6 +82,30 @@ export class LayerManager {
     this.selectedLayerId = null;
     this.filterActive = false;
     this.onLayerDataLoaded = onLayerDataLoaded || (() => {});
+
+    this.mapReady = Boolean(this.map.loaded() || this.map.isStyleLoaded());
+    this._readyQueue = [];
+    if (!this.mapReady) {
+      this.map.once("load", () => {
+        this.mapReady = true;
+        const queue = this._readyQueue.splice(0);
+        for (const cb of queue) cb();
+      });
+    }
+  }
+
+  _whenMapReady(fn) {
+    if (
+      this.mapReady ||
+      this.map.loaded() ||
+      this.map.isStyleLoaded() ||
+      (this.map.getStyle()?.layers?.length ?? 0) > 0
+    ) {
+      this.mapReady = true;
+      fn();
+    } else {
+      this._readyQueue.push(fn);
+    }
   }
 
   setFilterActive(isActive) {
@@ -234,11 +258,7 @@ export class LayerManager {
         });
         this.selectedLayerId = asset.id;
 
-        if (this.map.isStyleLoaded()) {
-          addRasterToMap();
-        } else {
-          this.map.once("load", addRasterToMap);
-        }
+        this._whenMapReady(addRasterToMap);
 
         this.refreshInspectorAndLegend();
         return;
@@ -381,11 +401,7 @@ export class LayerManager {
       this.activeLayers.set(asset.id, entry);
       this.selectedLayerId = asset.id;
 
-      if (this.map.isStyleLoaded()) {
-        addToMap();
-      } else {
-        this.map.once("load", addToMap);
-      }
+      this._whenMapReady(addToMap);
 
       this.refreshInspectorAndLegend();
     } catch (err) {
